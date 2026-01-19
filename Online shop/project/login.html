@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - My Online Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">MyShop</a>
+        <div class="nav-links">
+            <a href="index.html" id="homeLink">Home</a>
+            <a href="products.html" id="productsLink">Products</a>
+            <div id="navAuth"></div>
+            <a href="cart.html" class="cart-icon" id="cartLink">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Login to Your Account</h2>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <div class="auth-links">
+                    <p>Don't have an account? <a href="register.html">Register here</a></p>
+                    <p><a href="#" id="forgotPassword">Forgot your password?</a></p>
+                </div>
+
+                <div id="loginMessage" class="message"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/userService.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const loginMessage = document.getElementById('loginMessage');
+            
+            // Check if user is already logged in
+            if (userService.getCurrentUser()) {
+                window.location.href = 'dashboard.html';
+            }
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Clear previous messages
+                loginMessage.textContent = '';
+                loginMessage.className = 'message';
+                
+                // Get form data
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                // Validate inputs
+                if (!validation.validateEmail(email)) {
+                    showMessage('Please enter a valid email address', 'error');
+                    return;
+                }
+                
+                if (!validation.validatePassword(password)) {
+                    showMessage('Password must be at least 6 characters long', 'error');
+                    return;
+                }
+                
+                // Attempt login
+                const loginResult = userService.login(email, password, rememberMe);
+                
+                if (loginResult.success) {
+                    showMessage('Login successful! Redirecting...', 'success');
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    showMessage(loginResult.message, 'error');
+                }
+            });
+            
+            function showMessage(text, type) {
+                loginMessage.textContent = text;
+                loginMessage.className = `message ${type}`;
+            }
+            
+            // Forgot password link
+            document.getElementById('forgotPassword').addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = prompt('Please enter your email address to reset password:');
+                if (email && validation.validateEmail(email)) {
+                    alert('Password reset instructions have been sent to your email (simulated).');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

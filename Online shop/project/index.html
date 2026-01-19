@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">MyShop</a>
+        <div class="nav-links">
+            <a href="index.html" id="homeLink">Home</a>
+            <a href="products.html" id="productsLink">Products</a>
+            <div id="navAuth"></div>
+            <a href="cart.html" class="cart-icon" id="cartLink">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Welcome to My Online Shop</h1>
+            <p>Your one-stop destination for amazing products</p>
+            <div class="cta-buttons">
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <a href="register.html" class="btn btn-secondary">Register</a>
+            </div>
+        </section>
+
+        <section id="userWelcome" class="hidden">
+            <h2>Welcome back, <span id="currentUser"></span>!</h2>
+            <p>You're now logged in and ready to shop.</p>
+            <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+        </section>
+    </main>
+
+    <script src="js/userService.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Update UI based on login status
+        document.addEventListener('DOMContentLoaded', function() {
+            const authButtons = document.getElementById('authButtons');
+            const userWelcome = document.getElementById('userWelcome');
+            const currentUserSpan = document.getElementById('currentUser');
+            const productsLink = document.getElementById('productsLink');
+            
+            const currentUser = userService.getCurrentUser();
+            
+            if (currentUser) {
+                // User is logged in
+                authButtons.innerHTML = `
+                    <span class="user-greeting">Hello, ${currentUser.name || currentUser.email}</span>
+                    <a href="dashboard.html" class="btn btn-small">Dashboard</a>
+                    <button onclick="logout()" class="btn btn-small btn-outline">Logout</button>
+                `;
+                userWelcome.classList.remove('hidden');
+                currentUserSpan.textContent = currentUser.name || currentUser.email;
+                productsLink.href = "dashboard.html";
+            } else {
+                // User is not logged in
+                authButtons.innerHTML = `
+                    <a href="login.html" class="btn btn-small btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-small btn-primary">Register</a>
+                `;
+                userWelcome.classList.add('hidden');
+                productsLink.href = "login.html";
+            }
+        });
+
+        function logout() {
+            userService.logout();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

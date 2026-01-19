@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - My Online Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">MyShop</a>
+        <div class="nav-links">
+            <a href="index.html" id="homeLink">Home</a>
+            <a href="products.html" id="productsLink">Products</a>
+            <div id="navAuth"></div>
+            <a href="cart.html" class="cart-icon" id="cartLink">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="container">
+        <div class="products-header">
+            <h1>Our Products</h1>
+            <div class="products-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button onclick="searchProducts()">Search</button>
+                </div>
+                <div class="filter-controls">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="fragrances">Fragrances</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="groceries">Groceries</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="default">Sort by</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rating</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-container">
+            <div class="sidebar">
+                <h3>Filters</h3>
+                <div class="filter-section">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="range" id="priceSlider" min="0" max="2500" value="2500">
+                        <div class="price-display">
+                            <span>Max Price: $<span id="priceValue">2500</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Categories</h4>
+                    <div class="category-list">
+                        <label><input type="checkbox" value="beauty" class="category-checkbox"> Beauty</label>
+                        <label><input type="checkbox" value="fragrances" class="category-checkbox"> Fragrances</label>
+                        <label><input type="checkbox" value="furniture" class="category-checkbox"> Furniture</label>
+                        <label><input type="checkbox" value="groceries" class="category-checkbox"> Groceries</label>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Rating</h4>
+                    <div class="rating-filter">
+                        <label><input type="checkbox" value="4" class="rating-checkbox"> ★★★★ & above</label>
+                        <label><input type="checkbox" value="3" class="rating-checkbox"> ★★★ & above</label>
+                        <label><input type="checkbox" value="2" class="rating-checkbox"> ★★ & above</label>
+                    </div>
+                </div>
+                
+                <button onclick="applyFilters()" class="btn btn-primary">Apply Filters</button>
+                <button onclick="clearFilters()" class="btn btn-outline">Clear All</button>
+            </div>
+
+            <div class="products-grid">
+                <div id="loading" class="loading">Loading products...</div>
+                <div id="productsList" class="products-list"></div>
+                <div id="noProducts" class="no-products" style="display: none;">
+                    <p>No products found. Try adjusting your filters.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

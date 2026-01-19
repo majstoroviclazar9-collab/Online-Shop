@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - My Online Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">MyShop</a>
+        <div class="nav-links">
+            <a href="index.html" id="homeLink">Home</a>
+            <a href="products.html" id="productsLink">Products</a>
+            <div id="navAuth"></div>
+            <a href="cart.html" class="cart-icon" id="cartLink">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+    </nav>
+
+    <main class="container">
+        <div id="productDetail" class="product-detail">
+            <!-- Product details will be loaded here -->
+        </div>
+        
+        <div id="loading" class="loading">Loading product details...</div>
+        
+        <a href="products.html" class="btn btn-outline" style="margin-top: 2rem;">← Back to Products</a>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>
